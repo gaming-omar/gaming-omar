@@ -15,6 +15,14 @@ import { GenreSummary, Language, ModListItem, SortOption } from './types/game';
 
 const CATALOG_PAGE_SIZE = 12;
 
+function normalizeSearchText(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export default function App() {
   const [language, setLanguage] = useState<Language>('en');
   const [mods, setMods] = useState<ModListItem[]>([]);
@@ -126,39 +134,77 @@ export default function App() {
     searchQuery.trim().length > 0 || activeGenre !== 'all' || sortBy !== 'newest';
 
   const filteredGames = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const list = mods.filter((mod) => {
-      if (activeGenre !== 'all') {
-        if ((mod.genre ?? '').trim().toLowerCase() !== activeGenre.toLowerCase()) {
-          return false;
+    const normalizedQuery = normalizeSearchText(searchQuery);
+    const queryWords = normalizedQuery ? normalizedQuery.split(' ').filter(Boolean) : [];
+
+    const genreFiltered =
+      activeGenre === 'all'
+        ? mods
+        : mods.filter(
+            (mod) =>
+              (mod.genre ?? '').trim().toLowerCase() === activeGenre.toLowerCase()
+          );
+
+    if (queryWords.length === 0) {
+      if (sortBy === 'popular') {
+        return [...genreFiltered].sort(
+          (a, b) => (b.download_count ?? 0) - (a.download_count ?? 0)
+        );
+      }
+      if (sortBy === 'rating') {
+        return [...genreFiltered].sort(
+          (a, b) => (b.rating_avg ?? 0) - (a.rating_avg ?? 0)
+        );
+      }
+      return genreFiltered;
+    }
+
+    const ranked: { mod: ModListItem; tier: number; idx: number }[] = [];
+
+    for (let idx = 0; idx < genreFiltered.length; idx++) {
+      const mod = genreFiltered[idx];
+      const normalizedTitle = normalizeSearchText(mod.title ?? '');
+
+      let tier: number | null = null;
+
+      if (normalizedTitle === normalizedQuery) {
+        tier = 0;
+      } else if (normalizedTitle.startsWith(normalizedQuery)) {
+        tier = 1;
+      } else if (normalizedTitle.includes(normalizedQuery)) {
+        tier = 2;
+      } else if (queryWords.every((word) => normalizedTitle.includes(word))) {
+        tier = 3;
+      } else {
+        const normalizedMeta = normalizeSearchText(
+          `${mod.genre ?? ''} ${mod.categories?.name ?? ''}`
+        );
+        if (
+          normalizedMeta.length > 0 &&
+          queryWords.every((word) => normalizedMeta.includes(word))
+        ) {
+          tier = 4;
         }
       }
-      if (!q) return true;
 
-      const haystack = [
-        mod.title,
-        mod.short_desc ?? '',
-        mod.genre ?? '',
-        mod.game_version ?? '',
-        mod.categories?.name ?? '',
-      ]
-        .join(' ')
-        .toLowerCase();
+      if (tier !== null) {
+        ranked.push({ mod, tier, idx });
+      }
+    }
 
-      return haystack.includes(q);
+    ranked.sort((a, b) => {
+      if (a.tier !== b.tier) return a.tier - b.tier;
+      if (sortBy === 'popular') {
+        const diff = (b.mod.download_count ?? 0) - (a.mod.download_count ?? 0);
+        if (diff !== 0) return diff;
+      } else if (sortBy === 'rating') {
+        const diff = (b.mod.rating_avg ?? 0) - (a.mod.rating_avg ?? 0);
+        if (diff !== 0) return diff;
+      }
+      return a.idx - b.idx;
     });
 
-    if (sortBy === 'popular') {
-      return [...list].sort(
-        (a, b) => (b.download_count ?? 0) - (a.download_count ?? 0)
-      );
-    }
-    if (sortBy === 'rating') {
-      return [...list].sort(
-        (a, b) => (b.rating_avg ?? 0) - (a.rating_avg ?? 0)
-      );
-    }
-    return list;
+    return ranked.map((entry) => entry.mod);
   }, [mods, searchQuery, activeGenre, sortBy]);
 
   useEffect(() => {
