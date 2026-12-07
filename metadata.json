@@ -1,0 +1,6 @@
+{
+  "name": "GAMING OMAR",
+  "description": "Your Android Gaming Universe — Curated Android game discovery, verified release metadata, and safe mobile builds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
