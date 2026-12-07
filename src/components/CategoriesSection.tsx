@@ -44,7 +44,7 @@ export function CategoriesSection({
   onSelectGenre,
 }: CategoriesSectionProps) {
   return (
-    <section id="categories" className="border-b border-white/[0.08] bg-[#080A0F] py-12 sm:py-16">
+    <section id="home-categories" className="border-b border-white/[0.08] bg-[#080A0F] py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>

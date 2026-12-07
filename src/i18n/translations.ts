@@ -6,9 +6,10 @@ export interface TranslationBundle {
   scopeBadge: string;
   nav: {
     home: string;
+    catalog: string;
+    categories: string;
     popular: string;
     newReleases: string;
-    categories: string;
     recentlyUpdated: string;
     browseAction: string;
   };
@@ -42,11 +43,26 @@ export interface TranslationBundle {
     noResultsBody: string;
     resetFilter: string;
     allGenres: string;
+    genreLabel: string;
+    modeLabel: string;
+    modeAll: string;
+    modeOnline: string;
+    modeOffline: string;
     sortLabel: string;
     sortNewest: string;
     sortPopular: string;
     sortRating: string;
     loadMore: string;
+  };
+  pages: {
+    catalogTitle: string;
+    catalogSubtitle: string;
+    categoriesTitle: string;
+    categoriesSubtitle: string;
+    genresCountLabel: string;
+    browseGenreAction: string;
+    noGenresTitle: string;
+    noGenresBody: string;
   };
   sections: {
     popularTitle: string;
@@ -143,9 +159,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     scopeBadge: 'Android Games Only',
     nav: {
       home: 'Home',
+      catalog: 'Catalog',
+      categories: 'Categories',
       popular: 'Popular',
       newReleases: 'New Releases',
-      categories: 'Genres',
       recentlyUpdated: 'Latest Catalog',
       browseAction: 'Search Games',
     },
@@ -179,14 +196,31 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       showingCount: 'matching titles',
       noResultsTitle: 'No matching Android games found',
       noResultsBody:
-        'Try another title keyword, clear the search bar, or reset the selected genre.',
+        'Try another title keyword, clear the search bar, or reset the active filters.',
       resetFilter: 'Reset Filters',
       allGenres: 'All Genres',
+      genreLabel: 'Genre',
+      modeLabel: 'Mode',
+      modeAll: 'All',
+      modeOnline: 'Online',
+      modeOffline: 'Offline',
       sortLabel: 'Sort by',
       sortNewest: 'Newest',
       sortPopular: 'Most Downloaded',
       sortRating: 'Highest Rated',
       loadMore: 'Load More Games',
+    },
+    pages: {
+      catalogTitle: 'Android Games Catalog',
+      catalogSubtitle:
+        'Explore the complete published Android library with title-first search, genre filters, and play-mode sorting.',
+      categoriesTitle: 'Game Categories',
+      categoriesSubtitle:
+        'All active Android genres in the live catalog. Select any genre to open the filtered Catalog.',
+      genresCountLabel: 'active genres',
+      browseGenreAction: 'Browse Genre',
+      noGenresTitle: 'No genres found',
+      noGenresBody: 'No genre metadata is currently available in the loaded catalog.',
     },
     sections: {
       popularTitle: 'Popular Games',
@@ -288,9 +322,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     scopeBadge: 'Jeux Android Uniquement',
     nav: {
       home: 'Accueil',
+      catalog: 'Catalogue',
+      categories: 'Catégories',
       popular: 'Populaires',
       newReleases: 'Nouveautés',
-      categories: 'Genres',
       recentlyUpdated: 'Versions',
       browseAction: 'Rechercher',
     },
@@ -324,14 +359,31 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       showingCount: 'titres correspondants',
       noResultsTitle: 'Aucun jeu Android trouvé',
       noResultsBody:
-        'Essayez un autre mot-clé, videz la recherche ou réinitialisez le genre sélectionné.',
+        'Essayez un autre mot-clé, videz la recherche ou réinitialisez les filtres actifs.',
       resetFilter: 'Réinitialiser',
       allGenres: 'Tous les genres',
+      genreLabel: 'Genre',
+      modeLabel: 'Mode',
+      modeAll: 'Tous',
+      modeOnline: 'En ligne',
+      modeOffline: 'Hors ligne',
       sortLabel: 'Trier par',
       sortNewest: 'Plus récents',
       sortPopular: 'Plus téléchargés',
       sortRating: 'Mieux notés',
       loadMore: 'Charger plus de jeux',
+    },
+    pages: {
+      catalogTitle: 'Catalogue de Jeux Android',
+      catalogSubtitle:
+        'Parcourez la bibliothèque Android complète avec recherche par titre, filtres de genre et mode de jeu.',
+      categoriesTitle: 'Catégories de Jeux',
+      categoriesSubtitle:
+        'Tous les genres présents dans le catalogue en direct. Cliquez sur un genre pour filtrer le catalogue.',
+      genresCountLabel: 'genres actifs',
+      browseGenreAction: 'Explorer le genre',
+      noGenresTitle: 'Aucun genre trouvé',
+      noGenresBody: 'Aucune métadonnée de genre disponible dans le catalogue chargé.',
     },
     sections: {
       popularTitle: 'Jeux Populaires',
@@ -433,9 +485,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     scopeBadge: 'ألعاب أندرويد فقط',
     nav: {
       home: 'الرئيسية',
+      catalog: 'الكتالوج',
+      categories: 'الفئات',
       popular: 'الأكثر تحميلاً',
       newReleases: 'أحدث الألعاب',
-      categories: 'التصنيفات',
       recentlyUpdated: 'الإصدارات',
       browseAction: 'بحث',
     },
@@ -468,14 +521,31 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       resultsHeading: 'نتائج استكشاف الكتالوج',
       showingCount: 'ألعاب مطابقة',
       noResultsTitle: 'لم يتم العثور على ألعاب مطابقة',
-      noResultsBody: 'جرّب كلمة بحث أخرى أو امسح مربع البحث أو أعد ضبط التصنيف.',
+      noResultsBody: 'جرّب كلمة بحث أخرى أو امسح مربع البحث أو أعد ضبط الفلاتر النشطة.',
       resetFilter: 'إعادة ضبط الفلاتر',
       allGenres: 'كل التصنيفات',
+      genreLabel: 'التصنيف',
+      modeLabel: 'الوضع',
+      modeAll: 'الكل',
+      modeOnline: 'أونلاين',
+      modeOffline: 'أوفلاين',
       sortLabel: 'ترتيب حسب',
       sortNewest: 'الأحدث',
       sortPopular: 'الأكثر تحميلاً',
       sortRating: 'الأعلى تقييماً',
       loadMore: 'عرض المزيد من الألعاب',
+    },
+    pages: {
+      catalogTitle: 'كتالوج ألعاب الأندرويد',
+      catalogSubtitle:
+        'استعرض مكتبة الأندرويد المنشورة بالكامل مع البحث المرتب بالعنوان، وتصفية التصنيف، ووضع الاتصال.',
+      categoriesTitle: 'فئات الألعاب',
+      categoriesSubtitle:
+        'جميع التصنيفات المتوفرة في الكتالوج المباشر. اختر أي تصنيف لفتح الكتالوج مصفّى.',
+      genresCountLabel: 'تصنيفات نشطة',
+      browseGenreAction: 'تصفح الفئة',
+      noGenresTitle: 'لا توجد تصنيفات',
+      noGenresBody: 'لا تتوفر بيانات تصنيفات في الكتالوج المحمّل حالياً.',
     },
     sections: {
       popularTitle: 'الألعاب الأكثر شعبية',

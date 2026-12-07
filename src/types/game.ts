@@ -1,6 +1,10 @@
 export type Language = 'en' | 'fr' | 'ar';
 
+export type AppPage = 'home' | 'catalog' | 'categories';
+
 export type SortOption = 'newest' | 'popular' | 'rating';
+
+export type OnlineFilter = 'all' | 'online' | 'offline';
 
 export interface ModCategoryRelation {
   name: string;
@@ -49,4 +53,5 @@ export interface ModDetailItem extends ModListItem {
 export interface GenreSummary {
   genre: string;
   count: number;
+  coverImage: string | null;
 }

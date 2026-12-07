@@ -1,6 +1,6 @@
 import { Globe } from 'lucide-react';
 import { TranslationBundle } from '../i18n/translations';
-import { Language } from '../types/game';
+import { AppPage, Language } from '../types/game';
 import { InfoModalTopic } from './InfoModal';
 
 interface FooterProps {
@@ -9,6 +9,8 @@ interface FooterProps {
   isSampleMode: boolean;
   onChangeLanguage: (lang: Language) => void;
   onOpenInfo: (topic: Exclude<InfoModalTopic, null>) => void;
+  onNavigatePage: (page: AppPage) => void;
+  onNavigateHomeSection: (sectionId: string) => void;
 }
 
 const LANGUAGES: { code: Language; label: string }[] = [
@@ -23,6 +25,8 @@ export function Footer({
   isSampleMode,
   onChangeLanguage,
   onOpenInfo,
+  onNavigatePage,
+  onNavigateHomeSection,
 }: FooterProps) {
   return (
     <footer className="bg-[#080A0F] py-12 sm:py-16">
@@ -73,23 +77,51 @@ export function Footer({
             </h3>
             <ul className="mt-3 space-y-2.5 text-sm text-[#9CA3AF]">
               <li>
-                <a href="#popular" className="transition-colors hover:text-white">
+                <a
+                  href="#catalog"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigatePage('catalog');
+                  }}
+                  className="transition-colors hover:text-white"
+                >
+                  {t.nav.catalog}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#categories"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigatePage('categories');
+                  }}
+                  className="transition-colors hover:text-white"
+                >
+                  {t.nav.categories}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#popular"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateHomeSection('popular');
+                  }}
+                  className="transition-colors hover:text-white"
+                >
                   {t.footer.links.popular}
                 </a>
               </li>
               <li>
-                <a href="#new-releases" className="transition-colors hover:text-white">
+                <a
+                  href="#new-releases"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateHomeSection('new-releases');
+                  }}
+                  className="transition-colors hover:text-white"
+                >
                   {t.footer.links.newReleases}
-                </a>
-              </li>
-              <li>
-                <a href="#categories" className="transition-colors hover:text-white">
-                  {t.footer.links.categories}
-                </a>
-              </li>
-              <li>
-                <a href="#recently-updated" className="transition-colors hover:text-white">
-                  {t.footer.links.recentlyUpdated}
                 </a>
               </li>
             </ul>
