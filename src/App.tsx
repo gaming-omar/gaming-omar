@@ -212,6 +212,7 @@ export default function App() {
   };
 
   const handleSelectGenreForCatalog = (genre: string) => {
+    setSearchQuery('');
     setActiveGenre(genre);
     navigateToPage('catalog');
   };
